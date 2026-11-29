@@ -19,7 +19,7 @@ public:
             int s2 = intervals[i][0];
             int e2 = intervals[i][1];
 
-            if(e2 <= end1){   // Covered interval
+            if(e2 <= end1){ 
                 ans--;
                 continue;
             }
