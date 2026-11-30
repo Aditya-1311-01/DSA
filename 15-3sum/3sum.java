@@ -21,12 +21,15 @@ class Solution {
             while (j < k) {
 
                 long sum = (long) nums[i] + nums[j] + nums[k];
+                ArrayList<Integer> temp=new ArrayList<>();
+
 
                 if (sum == 0) {
 
-                    result.add(Arrays.asList(
-                        nums[i], nums[j], nums[k]
-                    ));
+                    temp.add(nums[i]);
+                    temp.add(nums[j]);
+                    temp.add(nums[k]);
+                    result.add(temp);
 
                     j++;
                     k--;
