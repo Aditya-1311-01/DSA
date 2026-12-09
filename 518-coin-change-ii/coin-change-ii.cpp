@@ -1,22 +1,37 @@
 class Solution {
 public:
-    int count(int idx,int T,vector<int>&coins,vector<vector<int>>&dp){
-        if(idx==0){
-            return T%coins[idx]==0;
+
+    int solve(vector<int>& coins,int index,int amount,vector<vector<int>>&dp){
+        if(amount==0){
+            return 1;
         }
-        if(dp[idx][T]!=-1) return dp[idx][T];
-        int notTake=count(idx-1,T,coins,dp);
-        int Take=0;
-        if(coins[idx]<=T)
-        Take=count(idx,T-coins[idx],coins,dp);
 
-        return dp[idx][T]=Take+notTake;
+        if (index == coins.size() || amount < 0) {
+            return 0;
+        }
+
+        if(dp[index][amount]!=-1){
+            return dp[index][amount];
+        }
+
+        int nottake=solve(coins,index+1,amount,dp);
+
+        int take=solve(coins,index,amount-coins[index],dp);
+
+        return dp[index][amount]=take+nottake;
     }
-    int change(int amount, vector<int>& coins) {
 
+    
+    int change(int amount, vector<int>& coins) {
         int n=coins.size();
+
         vector<vector<int>>dp(n,vector<int>(amount+1,-1));
-        return count(n-1,amount,coins,dp);
+        
+        return solve(coins,0,amount,dp);
+
+       
+
+        
         
     }
 };
